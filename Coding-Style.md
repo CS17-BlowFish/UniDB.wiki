@@ -36,6 +36,7 @@ Contents
 
 :-1: Do NOT use TAB.
 
+__Clarification__: *What I mean IS NOT "do not press the TAB button to indent". What I really mean IS "set your text editor/IDE to insert 4 spaces each time you press TAB". For proper Code::Blocks setting, check the [Code::Blocks instruction](https://github.com/CS17-BlowFish/UniDB/wiki/Setting-up-&-Using-Code::Blocks-IDE#4-set-4-space-indentation)*.
 
 --------------------------------------
 ## 2. Line Length
