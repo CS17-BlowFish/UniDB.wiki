@@ -30,8 +30,10 @@ After the installation, this dialog should come up. Click OK.
 ### Set flag for C++14
 `Settings` :arrow_right: `Compiler...` :arrow_right:
 Tick the option "Have g++ follow the C++14 ISO C++ language standard `[-std=c++14]`".
+
 __Note__: *If you do not see this option, there is a high chance that your Code::Blocks version is outdated.
 In that case, please fully reinstall your Code::Blocks following part 1!*
+
 This option forces the compiler to compile according to the C++14 standard (latest C++ version).
 
 ![](https://i.imgur.com/82ShRKs.jpg)
