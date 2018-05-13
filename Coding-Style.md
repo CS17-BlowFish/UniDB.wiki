@@ -230,12 +230,12 @@ Example:
 ```cpp
 // class_name.h
 class Class_name {
-private:
-    ...
-public:
-    Class_name();
-    ...
-    ~Class_name();
+    private:
+        ...
+    public:
+        Class_name();
+        ...
+        ~Class_name();
 }
 
 
@@ -357,16 +357,16 @@ void iohandler::ProcessUserInput(std::string user_input) {
 #define VECTOR2D_H
 
 class Vector2D {
-private:
-    double x;
-    double y;
-public:
-    Vector2D(double _x, double _y);
-    double GetX() const;
-    double GetY() const;
-    double Length() const;
-    double DotProduct(Vector2D v);
-    ~Vector2D();
+    private:
+        double x;
+        double y;
+    public:
+        Vector2D(double _x, double _y);
+        double GetX() const;
+        double GetY() const;
+        double Length() const;
+        double DotProduct(Vector2D v);
+        ~Vector2D();
 };
 
 #endif // VECTOR2D_H
@@ -425,11 +425,11 @@ The same with normal variables, but having one additional underscore at the star
 
 ```cpp
 class Student {
-private:
-    std::string name;
-    int age;
-public:
-    Student(std::string _name, int _age);
+    private:
+        std::string name;
+        int age;
+    public:
+        Student(std::string _name, int _age);
 };
 
 
