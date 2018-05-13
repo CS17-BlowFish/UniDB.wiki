@@ -232,6 +232,7 @@ Example:
 class Class_name {
     private:
         ...
+
     public:
         Class_name();
         ...
@@ -360,6 +361,7 @@ class Vector2D {
     private:
         double x;
         double y;
+
     public:
         Vector2D(double _x, double _y);
         double GetX() const;
@@ -428,6 +430,7 @@ class Student {
     private:
         std::string name;
         int age;
+
     public:
         Student(std::string _name, int _age);
 };
