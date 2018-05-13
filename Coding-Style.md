@@ -17,18 +17,29 @@ Contents
 - [7. Loops (`for`, `while`, `do-while`)](#7-loops-for-while-do-while)
 - [8. `switch-case`](#8-switch-case)
 - [9. Boolean Expressions](#9-boolean-expressions)
-- [10. Class](#10-class)
+- [10. Classes](#10-class)
     - [10.1. Code Organization](#101-code-organization)
     - [10.2. Struct vs. Class](#102-struct-vs-class)
     - [10.3. Class vs. Namespace](#103-class-vs-namespace)
-- [11. Namespace](#11-namespace)
-    - [11.1. When to use](#111-when-to-use)
-    - [11.2. Code Organization](#112-code-organization)
-- [12. Header files](#12-header-files)
-    - [12.1. `#define` guards](#121-define-guards)
-    - [12.2. `.cpp` and `.h`](#122-cpp-and-h)
-    - [12.3. Example: `.cpp` and `.h` containing a Namespace](#123-example-cpp-and-h-containing-a-namespace)
-    - [12.4. Example: `.cpp` and `.h` containing a Class](#124-example-cpp-and-h-containing-a-class)
+- [11. Namespaces](#11-namespace)
+    - [When to use](#111-when-to-use)
+    - [Code Organization](#112-code-organization)
+- [12. Constants](#12-constants)
+- [13. Header files](#12-header-files)
+    - [13.1. `#define` guards](#131-define-guards)
+    - [13.2. `.cpp` and `.h`](#132-cpp-and-h)
+    - [13.3. Example: `.cpp` and `.h` containing a Namespace](#133-example-cpp-and-h-containing-a-namespace)
+    - [13.4. Example: `.cpp` and `.h` containing a Class](#134-example-cpp-and-h-containing-a-class)
+- [14. Naming](#14-naming)
+    - [14.1. General Rule](#141-general-rule)
+    - [14.2. Variables](#142-variables)
+    - [14.3. Struct/Class Constructor Parameters](#143-structclass-constructor-parameters)
+    - [14.4. Constants](#144-constants)
+    - [14.5. Functions](#145-functions)
+    - [14.6. Struct and Class](#146-struct-and-class)
+    - [14.7. Namespace](#147-namespace)
+    - [14.8. Files](#148-files)
+
 
 --------------------------------------
 ## 1. Indentation
@@ -36,7 +47,6 @@ Contents
 
 :-1: Do NOT use TAB.
 
-__Clarification__: *What I mean IS NOT "do not press the TAB button to indent". What I really mean IS "set your text editor/IDE to insert 4 spaces each time you press TAB". For proper Code::Blocks setting, check the [Code::Blocks instruction](https://github.com/CS17-BlowFish/UniDB/wiki/Setting-up-&-Using-Code::Blocks-IDE#4-set-4-space-indentation)*.
 
 --------------------------------------
 ## 2. Line Length
@@ -194,7 +204,7 @@ if (this_one_thing > this_other_thing
 
 
 --------------------------------------
-## 10. Class
+## 10. Classes
 ### 10.1. Code Organization
 * Any class should be split into 2 parts:
     * Declaration part in the header `.h` file.
@@ -203,16 +213,62 @@ if (this_one_thing > this_other_thing
 (See Header files part for more info)
 
 
-### 10.2. Struct vs. Class
+### 10.2. Accessibility
+* All class variables should be **private**. If you need to access them outside
+the class, use a public function.
+* Any function that is not used outside the class should also be **private**.
+
+
+### 10.3. Constructor and Destructor
+* Always declare a constructor and a destructor for each class,
+even if they are completely empty, to override the "default constructor"
+and "default destructor" of the compiler.
+* If you do this, when creating an object, always follow it with a pair of
+single brackets.
+
+Example:
+```cpp
+// class_name.h
+class Class_name {
+private:
+    ...
+public:
+    Class_name();
+    ...
+    ~Class_name();
+}
+
+
+// class_name.cpp
+void Class_name::Class_name() {
+}
+
+...
+
+void Class_name::~Class_name() {
+}
+
+
+// main.cpp
+int main() {
+    Class_name class_object(); // there should always be a pair of
+                               // bracket here, even if there is no
+                               // parameter needed
+    return 0;
+}
+```
+
+
+### 10.4. Struct vs. Class
 Use a struct only for passive objects that carry data; everything else is a class.
 
 
-### 10.3. Class vs. Namespace
+### 10.5. Class vs. Namespace
 If you want to group a group of functions, then namespace is more likely to be a better choice.
 
 
 --------------------------------------
-## 11. Namespace
+## 11. Namespaces
 ### 11.1. When to use
 Any public function that is not part of any class should be put in a namespace.
 ### 11.2. Code Organization
@@ -223,8 +279,18 @@ Any public function that is not part of any class should be put in a namespace.
 
 
 --------------------------------------
-## 12. Header files
-### 12.1. #define guards
+## 12. Constants
+* :+1: Declare constants with the keyword `const`.
+* :-1: Do NOT use #define to declare constants.
+```cpp
+const int MAX_NUM_STUDENTS = 1000; // this is GOOD
+#define MAX_NUM_STUDENT 1000       // this is NOT GOOD
+```
+
+
+--------------------------------------
+## 13. Header files
+### 13.1. #define guards
 * All header files should have #define guards to prevent multiple inclusion.
 Syntax:
 ```cpp
@@ -233,12 +299,12 @@ Syntax:
 ...
 #endif // FILENAME_H
 ```
-### 12.2. `.cpp` and `.h`
+### 13.2. `.cpp` and `.h`
 * Each `.cpp` file must have a corresponding `.h` file (except for the `main.cpp` file).
 They should have the same name.
 * The `.h` file must be included with `#include` in the corresponding `.cpp` file.
 
-### 12.3. Example: `.cpp` and `.h` containing a Namespace
+### 13.3. Example: `.cpp` and `.h` containing a Namespace
 * If a pair of `.cpp` file contains functions, the corresponding `.h` file
 should contains all those function declarations. However, it is better to wrap
 all public functions (functions that are not parts of any class) in namespaces.
@@ -283,7 +349,7 @@ void iohandler::ProcessUserInput(std::string user_input) {
 ```
 
 
-### 12.4. Example: `.cpp` and `.h` containing a Class
+### 13.4. Example: `.cpp` and `.h` containing a Class
 
 :hammer: `vector2d.h` file:
 ```cpp
@@ -327,15 +393,17 @@ double Vector2D::DotProduct(Vector2D v) {
     return (x * v.GetX() + y * v.GetY());
 }
 
-double Length
+double Length() const {
+    return sqrt(x * x + y * y);
+}
 
 Vector2D::~Vector2D() {
 }
 ```
 
 
-## Naming
-### General Rule
+## 14. Naming
+### 14.1. General Rule
 * Names should be understandable.
 * Avoid using abbreviations.
 * Only in some special cases, one-letter variables are acceptable:
@@ -344,14 +412,15 @@ Vector2D::~Vector2D() {
     * Mathematics variables (`x`, `y`, etc.)
 
 
-### Variables
+### 14.2. Variables
 All lowercase, with underscores between words.
+
 ```cpp
 int num_students;
 ```
 
 
-### Struct/Class Constructor Parameters
+### 14.3. Struct/Class Constructor Parameters
 The same with normal variables, but having one additional underscore at the start.
 
 ```cpp
@@ -371,7 +440,7 @@ Student::Student(std::string _name, int _age) {
 ```
 
 
-### Constants
+### 14.4. Constants
 All uppercase, with underscores between words;
 
 
@@ -380,7 +449,7 @@ const double PI = acos(-1);
 const int NUM_EMPLOYEES = 200;
 ```
 
-### Functions
+### 14.5. Functions
 Start with a capital letter and have a capital letter for each new word.
 
 ```cpp
@@ -394,7 +463,7 @@ std::string HashPassword(std::string password) {
 ```
 
 
-### Struct and Class
+### 14.6. Struct and Class
 Similar to function naming: Start with a capital letter and have a capital letter for
 each new word.
 
@@ -409,11 +478,11 @@ struct Vector2D {
 };
 ```
 
-### Namespace
+### 14.7. Namespace
 All lowercase.
 
 
-### Files
+### 14.8. Files
 All lowercase, with underscore between words.
 
 Example: `process_input.cpp`, `student.cpp`, etc.
