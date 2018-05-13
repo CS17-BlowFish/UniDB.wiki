@@ -254,7 +254,7 @@ if (this_one_thing > this_other_thing
     * Declaration part in the header `.h` file.
     * Implementation part in the source `.cpp` file.
 
-(See Header files part for more info)
+*See [part 14.4](#144-example-cpp-and-h-containing-a-class) for more info.*
 
 
 ### 11.2. Accessibility
@@ -309,7 +309,8 @@ Use a struct only for passive objects that carry data; everything else is a clas
 
 
 ### 11.5. Class vs. Namespace
-If you want to group a group of functions, then namespace is more likely to be a better choice.
+If you want to group some similar functions, then namespace is more likely to be
+the better choice.
 
 
 --------------------------------------
@@ -320,7 +321,8 @@ Any public function that is not part of any class should be put in a namespace.
 * Any class should be split into 2 parts:
     * Declaration part in the header `.h` file.
     * Implementation part in the source `.cpp` file.
-(See Header files part for more info)
+
+*See [part 14.3](#143-example-cpp-and-h-containing-a-namespace) for more info.*
 
 
 --------------------------------------
@@ -366,6 +368,7 @@ namespace iohandler {
     void ReadUserInput();
     void ProcessUserInput(std::string user_input);
 }
+
 
 #endif // IOHANDLER_H
 ```
