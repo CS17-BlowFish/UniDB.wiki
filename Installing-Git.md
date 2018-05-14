@@ -14,9 +14,9 @@ your computer.
 * Click "Next" until seeing **Choosing the default editor used by Git**. If it shows "Use Vim ..."
 I would recommend changing it to Notepad++ - since Vim is super painful if you are not
 familiar with it.
-[git001 right here]
-* Next, in the **Adjusting your PATH environment** dialog, choose "Use Git from the Windows Command Prompt".
-[git002 right here]
+![](https://i.imgur.com/D5Lk9B3.jpg)
+* Next, in the **Adjusting your PATH environment** dialog, choose "Use Git from the Windows Command 
+![](https://i.imgur.com/lJ94cTr.jpg)
 * Click "Next" until the end.
 
 
@@ -46,7 +46,7 @@ C:\Program Files\Git\cmd
 * Copy the path.
 * Open *Control Panel* :arrow_right: *System* :arrow_right: *Advanced system settings* :arrow_right: *Environment Variables*.
 * In the *System Variables* part, choose *Path* and click *Edit*.
-[git003 right here]
+![](https://i.imgur.com/f3JtU0l.jpg)
 * A new window come up. Click *New* and paste in the path to `git.exe`.
 * Click *OK* and you're done.
 * Turn off the command prompt (if it is opened) and open it up again. Check if git has been installed properly by testing like mentioned in the previous part.
