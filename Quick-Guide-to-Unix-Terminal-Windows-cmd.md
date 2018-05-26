@@ -1,4 +1,4 @@
-# Quick Guide to Windows cmd/UNIX Terminal
+# Quick Guide to Windows cmd & UNIX Terminal
 
 --------------------------------------
 
