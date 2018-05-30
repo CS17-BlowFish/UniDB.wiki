@@ -1,17 +1,97 @@
 # C++ Standard Template Library (C++ STL)
-
+----------------
 
 STL is my favorite feature of C++.
 
 
+----------------
+# Content
+<!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
+
+- [0. Headnotes](#0-headnotes)
+- [1. `std::vector`](#1-stdvector)
+	- [1.1. Introduction](#11-introduction)
+	- [1.2. `include` directive](#12-include-directive)
+	- [1.3. Declaration](#13-declaration)
+	- [1.4. Member functions](#14-member-functions)
+		- [Operator `[]`](#operator-)
+		- [`size`](#size)
+		- [`push_back` and `emplace_back`](#pushback-and-emplaceback)
+	- [1.5. Range-based loop](#15-range-based-loop)
+- [2. `std::algorithm`](#2-stdalgorithm)
+	- [2.1. `include` directive](#21-include-directive)
+	- [2.2. `std::fill`](#22-stdfill)
+	- [2.3. `std::sort`](#23-stdsort)
+		- [2.3.1. Simple sorting](#231-simple-sorting)
+		- [2.3.2. Nontrivial sorting (pre-C++11)](#232-nontrivial-sorting-pre-c11)
+		- [2.3.3. Lambda functions](#233-lambda-functions)
+	- [2.4. Binary search](#24-binary-search)
+		- [2.4.1 `std::binary_search`](#241-stdbinarysearch)
+		- [2.4.2. `std::lower_bound`](#242-stdlowerbound)
+		- [2.4.3. `std::upper_bound`](#243-stdupperbound)
+- [3. `std::utility`](#3-stdutility)
+	- [3.1. `include` directive](#31-include-directive)
+	- [3.2. `std::swap`](#32-stdswap)
+	- [3.3. `std::pair`](#33-stdpair)
+		- [3.3.1. Introduction](#331-introduction)
+		- [3.3.2. Declaration](#332-declaration)
+		- [3.3.2. Member variables](#332-member-variables)
+		- [3.3.4. `std::make_pair`](#334-stdmakepair)
+		- [3.3.5. Sorting](#335-sorting)
+- [4. Hash table & Map](#4-hash-table-map)
+    - [4.1. `std::unordered_map`](#41-stdunorderedmap)
+		- [4.1.1. Introduction](#411-introduction)
+		- [4.1.2. `include` directive](#412-include-directive)
+		- [4.1.3. Declaration](#413-declaration)
+		- [4.1.4. Access the value of a key](#414-access-the-value-of-a-key)
+		- [4.1.5. Insert a key-value pair](#415-insert-a-key-value-pair)
+		- [4.1.6. Checking if a key exists](#416-checking-if-a-key-exists)
+		- [4.1.7. Looping through all elements](#417-looping-through-all-elements)
+	- [4.2. `std::map`](#42-stdmap)
+		- [4.2.1. Introduction](#421-introduction)
+	- [4.2.2. `include` directive](#422-include-directive)
+	- [4.2.3. Usage](#423-usage)
+	- [4.3. Comparison between `map` and `unordered_map`](#43-comparison-between-map-and-unorderedmap)
+- [5. `std::set`](#5-stdset)
+	- [5.1. Introduction](#51-introduction)
+	- [5.2. `include` directive](#52-include-directive)
+	- [5.3. Member functions](#53-member-functions)
+- [6. Abstract Data Types](#6-abstract-data-types)
+	- [6.1. Queue](#61-queue)
+		- [6.1.1. `include` directive](#611-include-directive)
+		- [6.1.2. Notable member functions](#612-notable-member-functions)
+	- [6.2. Stack](#62-stack)
+		- [6.2.1. `include` directive](#621-include-directive)
+		- [6.2.2. Notable member functions](#622-notable-member-functions)
+	- [6.3. Deque](#63-deque)
+		- [6.3.1. `include` directive](#631-include-directive)
+		- [6.3.2. Notable member functions](#632-notable-member-functions)
+	- [6.4. Priority Queue](#64-priority-queue)
+		- [6.4.1. Priority Queue](#641-priority-queue)
+		- [6.4.2. Declaration](#642-declaration)
+		- [6.4.3. Notable member functions](#643-notable-member-functions)
+- [7. `std::bitset`](#7-stdbitset)
+
+<!-- /TOC -->
+
+----------------
+## 0. Headnotes
+* If you want to use the STL features mentioned in this note, please set
+your compiler option to at least C++11. The way to do it may vary according
+to your IDE. If you are using MS Visual Studio,
+* I used the word *pointer* several times while the correct
+terminology has to be *iterator*. However, the word *pointer* is more
+beginner-friendly.
+
+----------------
 ## 1. `std::vector`
 
 ### 1.1. Introduction
 
-Vector is a great alternative for array.
+`std::vector` is a great alternative for arrays.
 * Similarity: both acts as lists of items
 * Difference:
-    * the size of the array must be known when it is declared, and
+    * the size of the array must be known when it is declared and
     unchanged throughout the program.
     * when a vector is declared, the specific size is not required;
     it can be changed throughout the program.
@@ -31,11 +111,13 @@ Example of vector declaration:
     std::vector<Student> students;   // empty vector of objects of class Student
 
     std::vector<int> vi2(n);         // vector of integer containing n empty elements
+    std::vector<int> vi2(n, 3);      // vector of integer containing n elements whose
+                                     //     values are all 3
 ```
 
 ### 1.4. Member functions
 
-#### Operator []
+#### Operator `[]`
 Access the element at a position (similar to array).
 
 #### `size`
@@ -66,7 +148,7 @@ my previous instruction.*
 There is almost no difference between `push_back` and `emplace_back` when we add
 elements to a vector of primitive types (`int`, `double`, `char`, etc.).
 
-However, when it comes to vector of class object, there are some differences.
+However, when it comes to vectors of objects, there are some differences.
 
 ```cpp
 class Student() {
@@ -100,8 +182,8 @@ Therefore, `emplace_back` is faster.*
 
 
 ### 1.5. Range-based loop
-Another great feature introduced with C++11 is range-based loop for
-`std::vector` and some other containers. Range-based loop makes code much more
+Another great feature introduced with C++11 is range-based loops for
+`std::vector` and some other containers. Range-based loops make code much more
 readable.
 
 ```cpp
@@ -113,12 +195,13 @@ int main() {
     }
 
     // The following loop does the same thing
-    for (Student& student : students) {
+    for (Student &student : students) {
         std::cout << student.name << "\n";
     }
 }
 ```
 
+----------------
 
 ## 2. `std::algorithm`
 
@@ -140,7 +223,6 @@ same value.
 where `ptr_begin` is the pointer to the beginning of the container,
 `ptr_end` is the pointer to the end of the container.
 
-*The more accurate terminology to use is not pointer, but iterator*.
 
 * **Example**
 
@@ -157,6 +239,7 @@ where `ptr_begin` is the pointer to the beginning of the container,
 
 ### 2.3. `std::sort`
 
+#### 2.3.1. Simple sorting
 `std::sort` sorts the range `[begin, end)` of an array or a vector in
 non-decreasing order.
 * **Syntax**
@@ -170,7 +253,15 @@ non-decreasing order.
     sort(v.begin(), v.end()); // vector v
 ```
 
-* To sort in the reverse order:
+
+#### 2.3.2. Nontrivial sorting (pre-C++11)
+
+*From C++11, these methods for complex sorting can be replaced with
+lambda functions. See next part for more information*.
+
+* To sort in reverse order, there are two ways:
+    * use `std::greater` from the header `std::functional`.
+    * use the `rbegin()` and `rend()` iterators instead of `begin()` and `end()`.
 
 ```cpp
 #include <algorithm>  // std::sort
@@ -184,18 +275,21 @@ int main() {
 
     sort(a, a + n, greater<int>());
     sort(v.begin(), v.end(), greater<int>());    
+    sort(v.rbegin(), v.rend());    
     return 0;
 }
 ```
 
-* To sort class objects or struct objects, use operator overloading.
+* To sort class/struct objects, use operator overloading.
 
 ```cpp
 #include <algorithm>
+#include <string>
 #include <vector>
 
 class Student {
     private:
+        std::string name;
         double gpa;
         double bonus;
     public:
@@ -222,8 +316,378 @@ int main() {
 
     ...
 
-    std::sort(student.begin(), student.end()); // just use std::sort normally like primitive types here
+    std::sort(student.begin(), student.end()); // just use std::sort normally
+                                               // like primitive types here
 
     return 0;
 }
 ```
+
+#### 2.3.3. Lambda Functions
+Lambda functions can be used to define special rules for `std::sort`.
+
+```cpp
+#include <algorithm>
+#include <string>
+#include <vector>
+
+struct Student {
+    public:
+        std::string name;
+        double gpa;
+};
+
+
+int main() {
+    std::vector<Student> students;
+
+    ...
+
+    std::sort(student.begin(), student.end(), [](Student student_1, Student student_2) {
+        return student_1.gpa < student_2.gpa;
+    });
+
+    return 0;
+}
+```
+
+
+### 2.4. Binary search
+
+#### 2.4.1 `std::binary_search`
+    * **Syntax**:
+```cpp
+    std::binary_search(ptr_begin, ptr_end, val);
+```
+
+Return `true` if an element equals to `val` is found, and `false` otherwise.
+
+
+#### 2.4.2. `std::lower_bound`
+```cpp
+    std::lower_bound(ptr_begin, ptr_end, val);
+```
+Returns a pointer pointing to the first element in the range
+`[ptr_begin, ptr_end)` which is $\leq$ `val`.
+
+To get the position:
+
+```cpp
+    int pos = std::lower_bound(ptr_begin, ptr_end, val) - ptr_begin;
+```
+
+
+#### 2.4.3. `std::upper_bound`
+```cpp
+    std::upper_bound(ptr_begin, ptr_end, val);
+```
+
+To get the position:
+
+```cpp
+    int pos = std::upper_bound(ptr_begin, ptr_end, val) - ptr_begin;
+```
+
+Returns a pointer pointing to the first element in the range
+`[ptr_begin, ptr_end)` which is $>$ `val`.
+
+
+----------------
+
+## 3. `std::utility`
+
+### 3.1. `include` directive
+```cpp
+#include <utility>
+```
+
+### 3.2. `std::swap`
+The function `swap` is used to swap two numbers.
+* **Syntax**
+```cpp
+    std::swap(a, b);
+```
+
+### 3.3. `std::pair`
+
+#### 3.3.1. Introduction
+`std::pair` is a data type which pairs together two different values.
+
+
+#### 3.3.2. Declaration
+* **Example**
+```cpp
+    std::pair<std::string, int> pair_1;  // empty pair of a std::string and an int
+    std::pair<int, int> pair_2 = {1, 2}; // a pair of integers 1 and 2
+```
+
+#### 3.3.2. Member variables
+A `std::pair` object has two member variables, `first` and `second`.
+* **Example**
+```cpp
+    std::pair<int, int> pair_2 = {1, 2};
+    std::cout << "a.first: "  << a.first  << "\n";
+    std::cout << "a.second: " << a.second << "\n";
+```
+
+
+#### 3.3.4. `std::make_pair`
+A `std::pair` object can be created using the function `std::make_pair`.
+* **Example**
+```cpp
+    const int N = 10;
+    std::vector<std::pair<int, int> > points;
+    for (int i = 0; i < N; i++) {
+        int x, y;
+        std::cin >> x >> y;
+        points.push_back(std::make_pair(x, y));
+    }
+```
+
+#### 3.3.5. Sorting
+`std::sort` sorts an array or a vector of `std::pair` in non-decreasing order
+based on the first element.
+
+
+----------------
+
+## 4. Hash table & Map
+
+## 4.1. `std::unordered_map`
+
+#### 4.1.1. Introduction
+In C++ STL, `std::unordered_map` is implemented using **hash table**.
+
+#### 4.1.2. `include` directive
+```cpp
+#include <unordered_map>
+```
+
+#### 4.1.3. Declaration
+* **Syntax**
+```cpp
+    std::unordered_map<key_type, val_type> umap;
+```
+
+#### 4.1.4. Access the value of a key
+The value of a key can be accessed using the `[]` operator.
+
+* **Syntax**
+```cpp
+    umap[key]
+```
+
+
+#### 4.1.5. Insert a key-value pair
+There are 3 ways to insert a key-value pair:
+
+1. `std::unordered_map::emplace`
+
+* **Syntax**
+```cpp
+    umap.emplace(key, value);
+```
+
+* **Example**
+```cpp
+    std::unordered_map<std::string, int> age_table;
+
+    age_table.emplace("Alan", 30);
+    age_table.emplace("John", 25);
+    age_table.emplace("Michael", 33);
+```
+
+2. `std::unordered_map::insert`
+
+* **Syntax**
+```cpp
+    umap.insert(pair);
+```
+The type of `pair` is `std::pair`. Usually, `insert` is used alongside
+`std::make_pair` like this:
+```cpp
+    umap.insert(std::make_pair(key, val));
+```
+
+* **Example**
+```cpp
+    std::unordered_map<std::string, int> age_table;
+
+    age_table.emplace("Alan", 30);
+    age_table.emplace("John", 25);
+    age_table.emplace("Michael", 33);
+```
+
+
+3. `std::unordered_map::operator[]`
+The `[]` operator can also be used to insert a key-value pair into
+`std::unordered_map`. However, this use is **not recommended**, since
+it would make the code unclear.
+
+*The way the `[]` operator work: if the key does not exist, it will
+invoke the default constructor to create the key-value pair.*
+
+* **Syntax**
+```cpp
+    umap[key] = val;
+```
+
+* **Example**
+```cpp
+    std::unordered_map<std::string, int> age_table;
+
+    age_table["Alan"] = 30;
+    age_table["John"] = 25;
+    age_table["Michael"] = 33;
+```
+
+#### 4.1.6. Checking if a key exists
+To check if a key exists, use `find()`. The function returns the iterator `end()`
+if the key does not exist.
+```cpp
+    if (age_table.find("Alan") != age_table.end()) {
+        std::cout << "Key exists\n";
+    }
+```
+
+#### 4.1.7. Looping through all elements
+Using range-based loops is the most convenient way. The order of the elements is random.
+
+
+### 4.2. `std::map`
+
+#### 4.2.1. Introduction
+Similar to `std::unordered_map`, `std::map` is also a container of elements
+where each element is a key-value pair.
+
+The difference is that `std::map` does not implement a hash table, but a
+**self-balancing binary search tree** (red-black tree, to be more concise).
+
+
+### 4.2.2. `include` directive
+```cpp
+#include <map>
+```
+
+### 4.2.3. Usage
+The use of `std::map` is mostly the same as `std::unordered_map`:
+
+When looping through all elements, `std::map` keeps its element in
+non-decreasing order of the keys by default.
+
+
+### 4.3. Comparison between `map` and `unordered_map`
+
+|                         | `unordered_map`       | `map`                                  |
+|-------------------------|-----------------------|----------------------------------------|
+| **ordering**            | (keys) non-decreasing | random                                 |
+| **searching/accessing** | O(log(n))             | O(1) (average case); O(n) (worst case) |
+| **inserting/deleting**  | O(log(n))             | O(1) (average case); O(n) (worst case) |
+
+
+***From this part on, I will only introduce briefly about some other useful headers.
+You can find and read yourself if you are interested.***
+
+
+----------------
+
+## 5. `std::set`
+### 5.1. Introduction
+* `std::set` implements a red-black tree, keeping its elements in non-decreasing order.
+(similar to `std::map`)
+* Each element in `std::set` is **unique**. If the same element is inserted multiple
+times, `std::set` only keeps one element.
+
+### 5.2. `include` directive
+```cpp
+#include <set>
+```
+
+### 5.3. Member functions
+* `insert`
+* `emplace`
+* `erase`
+
+
+----------------
+
+## 6. Abstract Data Types
+### 6.1. Queue
+#### 6.1.1. `include` directive
+```cpp
+#include <queue>
+```
+
+#### 6.1.2. Notable member functions
+* `empty`: check whether queue is empty
+* `size`: return size of queue
+* `top`: access next element
+* `push`: insert element
+* `emplace`: construct and insert element
+* `pop`: remove top element
+
+
+### 6.2. Stack
+
+#### 6.2.1. `include` directive
+```cpp
+#include <stack>
+```
+
+#### 6.2.2. Notable member functions
+* `empty`: check whether stack is empty
+* `size`: return size of stack
+* `top`: access next element
+* `push`: insert element
+* `emplace`: construct and insert element
+* `pop`: remove top element
+
+
+### 6.3. Deque
+#### 6.3.1. `include` directive
+```cpp
+#include <deque>
+```
+
+#### 6.3.2. Notable member functions
+* `empty`: check whether deque is empty
+* `size`: return size of deque
+* operator `[]`: access element at a position
+* `front`: access element at the front
+* `back`: access element at the back
+* `push_front`: insert element at the front
+* `emplace_front`: construct and insert element at the front
+* `push_back`: insert element at the back
+* `emplace_back`: construct and insert element at the back
+* `pop_front`: remove element at the front
+* `pop_back`: remove element at the back
+
+
+### 6.4. Priority Queue
+#### 6.4.1. Priority Queue
+* `include` directive:
+```cpp
+#include <queue>
+```
+
+#### 6.4.2. Declaration
+The default `std::priority queue` is a min heap. To get a max heap, use
+`std::greater` from `std::functional`.
+
+* **Example**
+```cpp
+    priority_queue <int> pq_min;
+    priority_queue <int, vector<int>, greater<int> > pq_max;
+```
+
+#### 6.4.3. Notable member functions
+Similar to `std::queue`.
+
+----------------
+
+### 7. `std::bitset`
+A `std::bitset` object stores bits (0 and 1). It is similar to a `bool` array,
+except that every element occupies only 1 bit of memory.
+
+`std::bitset` costs less memory and is also faster than arrays or vectors.
+Therefore, it is used for optimization.
