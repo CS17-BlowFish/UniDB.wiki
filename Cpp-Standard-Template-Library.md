@@ -14,9 +14,9 @@ STL is my favorite feature of C++.
 	- [1.2. `include` directive](#12-include-directive)
 	- [1.3. Declaration](#13-declaration)
 	- [1.4. Member functions](#14-member-functions)
-		- [Operator `[]`](#operator-)
-		- [`size`](#size)
-		- [`push_back` and `emplace_back`](#pushback-and-emplaceback)
+		- [1.4.1. Operator `[]`](#141-operator-)
+		- [1.4.2. `size`](#142size)
+		- [1.4.3. `push_back` and `emplace_back`](#143-pushback-and-emplaceback)
 	- [1.5. Range-based loop](#15-range-based-loop)
 - [2. `std::algorithm`](#2-stdalgorithm)
 	- [2.1. `include` directive](#21-include-directive)
@@ -119,10 +119,10 @@ Example of vector declaration:
 
 ### 1.4. Member functions
 
-#### Operator `[]`
+#### 1.4.1. Operator `[]`
 Access the element at a position (similar to array).
 
-#### `size`
+#### 1.4.2. `size`
 Return the size of the vector.
 *The return type is `unsigned int`. Oftentimes, you want to cast to `int` to
 avoid compiler's warning.*
@@ -133,7 +133,7 @@ avoid compiler's warning.*
     }
 ```
 
-#### `push_back` and `emplace_back`
+#### 1.4.3. `push_back` and `emplace_back`
 Both `push_back` and `emplace_back` add an element to the end of the vector.
 `push_back` has been around with C++ for a long time while `emplace_back`
 is a new feature introduced with C++11.
