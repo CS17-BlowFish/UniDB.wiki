@@ -67,7 +67,7 @@ STL is my favorite feature of C++.
 		- [6.3.1. `include` directive](#631-include-directive)
 		- [6.3.2. Notable member functions](#632-notable-member-functions)
 	- [6.4. Priority Queue](#64-priority-queue)
-		- [6.4.1. Priority Queue](#641-priority-queue)
+		- [6.4.1. `include` directive](#641-include-directive)
 		- [6.4.2. Declaration](#642-declaration)
 		- [6.4.3. Notable member functions](#643-notable-member-functions)
 - [7. `std::bitset`](#7-stdbitset)
@@ -666,7 +666,7 @@ times, `std::set` only keeps one element.
 
 
 ### 6.4. Priority Queue
-#### 6.4.1. Priority Queue
+#### 6.4.1. `include` directive
 * `include` directive:
 ```cpp
 #include <queue>
