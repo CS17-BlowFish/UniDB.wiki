@@ -370,7 +370,7 @@ Return `true` if an element equals to `val` is found, and `false` otherwise.
     std::lower_bound(ptr_begin, ptr_end, val);
 ```
 Returns a pointer pointing to the first element in the range
-`[ptr_begin, ptr_end)` which is $\leq$ `val`.
+`[ptr_begin, ptr_end)` which is ![equation](http://latex.codecogs.com/gif.latex?%5Cleq) `val`.
 
 To get the position:
 
@@ -391,7 +391,7 @@ To get the position:
 ```
 
 Returns a pointer pointing to the first element in the range
-`[ptr_begin, ptr_end)` which is $>$ `val`.
+`[ptr_begin, ptr_end)` which is ![equation](http://latex.codecogs.com/gif.latex?%3E) `val`.
 
 
 ----------------
