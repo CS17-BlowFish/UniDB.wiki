@@ -37,7 +37,7 @@ IN user SELECT user_id, password, user_type WHERE (user_id == <user id>) AND (pa
 ```
 *Replace things in the <> with the input.*
 
-5. Verify if the `user_id` - `password` pair exists:
+4. Verify if the `user_id` - `password` pair exists:
 * If YES, create a new session with the `user_id` and the `user_type` and
 run the session.
 * If NO, relaunch the login screen and notify the user.
