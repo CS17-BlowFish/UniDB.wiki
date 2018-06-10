@@ -25,7 +25,7 @@
 
 
 ## How to let the user choose the next activity
-For each screen, let the user choose the next action by: listing all possible activities, each with a number and let the user inputing a **number** to choose.(1, 2, 3, etc.)
+For each screen, let the user choose the next action by: listing all possible activities, each with a number and let the user input a **number** to choose.(1, 2, 3, etc.)
 
 
 ## Login Screen
