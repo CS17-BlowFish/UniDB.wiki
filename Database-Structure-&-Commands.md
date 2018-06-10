@@ -57,7 +57,7 @@
 
 ## 2. Relationship
 
-[Imgur](https://i.imgur.com/XHoCJXi.png)
+![](https://i.imgur.com/XHoCJXi.png)
 
 
 ## 3. Query Commands
