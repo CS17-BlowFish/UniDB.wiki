@@ -1,4 +1,4 @@
-# The Structure of the Database
+# Database Structure & Commands
 
 **I have uploaded the new version of the database in the repo, in the folder `uni-db/data`.**
 
