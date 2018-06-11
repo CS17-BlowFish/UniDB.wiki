@@ -5,27 +5,27 @@
   * [Login Screen](#login-screen)
   * [Admin](#admin)
     + [Admin Main Screen](#admin-main-screen)
-    + [Activity 1: Add User](#activity-1--add-user)
-    + [Activity 2: Delete User](#activity-2--delete-user)
-    + [Activity 3: Change Password](#activity-3--change-password)
+    + [Activity 1: Add User](#activity-1-add-user)
+    + [Activity 2: Delete User](#activity-2-delete-user)
+    + [Activity 3: Change Password](#activity-3-change-password)
   * [Faculty](#faculty)
-    + [Activity 1: Open new course](#activity-1--open-new-course)
-    + [Activity 2: Summarize scores of a courses](#activity-2--summarize-scores-of-a-courses)
-    + [Activity 3: Modify scores of a courses](#activity-3--modify-scores-of-a-courses)
-    + [Activity 4: Change Password](#activity-4--change-password)
+    + [Activity 1: Open new course](#activity-1-open-new-course)
+    + [Activity 2: Summarize scores of a courses](#activity-2-summarize-scores-of-a-courses)
+    + [Activity 3: Modify scores of a courses](#activity-3-modify-scores-of-a-courses)
+    + [Activity 4: Change Password](#activity-4-change-password)
   * [Student](#student)
     + [Student Main Screen](#student-main-screen)
-    + [Activity 1: View Profile](#activity-1--view-profile)
+    + [Activity 1: View Profile](#activity-1-view-profile)
       - [Sub-Activity 1.1. View GPA](#sub-activity-11-view-gpa)
       - [Sub-Activity 1.2. View registered courses](#sub-activity-12-view-registered-courses)
       - [Sub-Activity 1.3. View registered courses this semester](#sub-activity-13-view-registered-courses-this-semester)
-    + [Activity 2: Register for a course](#activity-2--register-for-a-course)
-    + [Activity 3: Deregister a course](#activity-3--deregister-a-course)
-    + [Activity 4: Change Password](#activity-4--change-password-1)
+    + [Activity 2: Register for a course](#activity-2-register-for-a-course)
+    + [Activity 3: Deregister a course](#activity-3-deregister-a-course)
+    + [Activity 4: Change Password](#activity-4-change-password-1)
 
 
 ## How to let the user choose the next activity
-For each screen, let the user choose the next action by: listing all possible activities, each with a number and let the user input a **number** to choose.(1, 2, 3, etc.)
+For each screen, let the user choose the next action by listing all possible activities, each with a number and let the user input a **number** to choose. (1, 2, 3, etc.)
 
 
 ## Login Screen
@@ -47,7 +47,7 @@ run the session.
 ### Admin Main Screen
 The Admin Main Screen provides 3 options:
 1. Add User
-2. Delele User
+2. Delete User
 3. Change Password
 
 
@@ -67,7 +67,7 @@ IN <table_name> INSERT ... AND ... ...
 ```
 
 ### Activity 2: Delete User
-*There should only be one way to delete user: delete by `user_id`.*
+*There should only be one way to delete a user: delete by `user_id`.*
 
 Step:
 * Let the admin choose the type of user to delete.
@@ -107,11 +107,11 @@ The Faculty Main Screen provides 4 options:
 
 ### Activity 1: Open new course
 Steps:
-* Check if the faculty has reaches the maximum number of courses this semester (5 courses)
+* Check if the faculty has reached the maximum number of courses this semester (5 courses)
 ```
 IN course SELECT course_id WHERE (semester_id == <semester id>)
 ```
-*If the limit has been reaches, notify and exit activity*
+*If the limit has been reached, notify and exit activity*
 * Let the faculty input the course information.
 * Insert the course into the `course` table.
 ```
@@ -202,6 +202,10 @@ IN course SELECT * WHERE (course_id == <course id>) AND (semester_id = <semester
 ### Activity 2: Register for a course
 
 Steps:
+* Check if the number of courses this semester of the student has exceeded 20 or not.
+```
+IN score SELECT course_id WHERE (semester_id = <semester_id>) AND (student_id == <student id>)
+```
 * View available courses this semester:
 ```
 IN course SELECT * WHERE (semester_id == <semester id>)
