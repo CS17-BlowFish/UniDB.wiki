@@ -44,7 +44,7 @@ Steps
 ## Download the scripts
 *If you're using Mac, use the `.sh` files instead of the `.bat` files.*
 
-* Each member will go to this [link](), and download the two scripts, `commit.bat` and `update.bat`.
+* Each member will go to this [link](https://drive.google.com/drive/folders/1iFeGNgz01FG_nlGIUP_kYLUjmPrnJ6He?usp=sharing), and download the two scripts, `commit.bat` and `update.bat`.
 (Choose the folder with has your name). Put the two files inside the UniDB folder like this:
 ```
 +-- UniDB
