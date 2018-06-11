@@ -4,17 +4,18 @@
   * [How to let the user choose the next activity](#how-to-let-the-user-choose-the-next-activity)
   * [Login Screen](#login-screen)
   * [Admin](#admin)
-    + [Admin Main Screen](#admin-main-screen)
+    + [Admin Home Screen](#admin-home-screen)
     + [Activity 1: Add User](#activity-1-add-user)
     + [Activity 2: Delete User](#activity-2-delete-user)
     + [Activity 3: Change Password](#activity-3-change-password)
   * [Faculty](#faculty)
+    + [Faculty Home Screen](#faculty-home-screen)
     + [Activity 1: Open new course](#activity-1-open-new-course)
     + [Activity 2: Summarize scores of a courses](#activity-2-summarize-scores-of-a-courses)
     + [Activity 3: Modify scores of a courses](#activity-3-modify-scores-of-a-courses)
     + [Activity 4: Change Password](#activity-4-change-password)
   * [Student](#student)
-    + [Student Main Screen](#student-main-screen)
+    + [Student Home Screen](#student-home-screen)
     + [Activity 1: View Profile](#activity-1-view-profile)
       - [Sub-Activity 1.1. View GPA](#sub-activity-11-view-gpa)
       - [Sub-Activity 1.2. View registered courses](#sub-activity-12-view-registered-courses)
@@ -99,6 +100,7 @@ IN user SET (password = <password>) WHERE (user_id == <user id>)
 
 
 ## Faculty
+### Faculty Home Screen
 The Faculty Home Screen provides 4 options:
 1. Open new course
 2. Summarize scores of a courses
