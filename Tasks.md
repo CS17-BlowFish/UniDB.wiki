@@ -31,7 +31,7 @@ If you need further explanation for your task, please ask me ASAP through Facebo
 * AdminSession::DeleteUserActivity()
 
 
-## Task 2:
+## Task 2: (assigned to Trai)
 * IO class
 * AdminSession::HomeScreen(), AdminSession::HomeHelper()
 * FacultySession::HomeScreen(), FacultySession::HomeHelper()
@@ -41,7 +41,7 @@ If you need further explanation for your task, please ask me ASAP through Facebo
 function*.
 
 
-## Task 3:
+## Task 3: (assigned to Ho)
 * FacultySession::OpenCourseActivity()
 * FacultySession::SummarizeScoreActivity()
 
