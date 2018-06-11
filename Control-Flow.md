@@ -39,7 +39,7 @@ IN user SELECT user_id, password, user_type WHERE (user_id == <user id>) AND (pa
 
 4. Verify if the `user_id` - `password` pair exists:
 * If YES, create a new session with the `user_id` and the `user_type` and
-run the session.
+run the session. This session maybe the AdminSession, FacultySession or StudentSession, according to the `user_type`.
 * If NO, relaunch the login screen and notify the user.
 
 
