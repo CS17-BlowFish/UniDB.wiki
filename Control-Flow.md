@@ -44,8 +44,8 @@ run the session. This session maybe the AdminSession, FacultySession or StudentS
 
 
 ## Admin
-### Admin Main Screen
-The Admin Main Screen provides 3 options:
+### Admin Home Screen
+The Admin Home Screen provides 3 options:
 1. Add User
 2. Delete User
 3. Change Password
@@ -99,7 +99,7 @@ IN user SET (password = <password>) WHERE (user_id == <user id>)
 
 
 ## Faculty
-The Faculty Main Screen provides 4 options:
+The Faculty Home Screen provides 4 options:
 1. Open new course
 2. Summarize scores of a courses
 3. Modify scores of a courses
@@ -151,8 +151,8 @@ IN user SET (password = <password>) WHERE (user_id == <user id>)
 
 
 ## Student
-### Student Main Screen
-The Student Main Screen provides 4 options:
+### Student Home Screen
+The Student Home Screen provides 4 options:
 1. View Profile
 2. Register for a course
 3. Deregister a course
