@@ -12,6 +12,8 @@ the files `db.cpp` and `io.cpp` to use them properly:
 * To get the input of the users, use the IO class in the `io.cpp` file.
 * To query the database, use the functions in the `db.cpp` file.
 
+I have created the `.h` files and the declarations of the functions. You just need to implement the functions you choose in the `.cpp` files.
+
 If you need to create additional functions, create them in the global scope in the `.cpp` file and add the declaration to the corresponding `.h` file.
 
 You do NOT need to compile your code. When we finish all the pieces, we will
@@ -37,8 +39,6 @@ If you need further explanation for your task, please ask me ASAP through Facebo
 
 *Note that the `HomeHelper()` function is called inside the `HomeScreen()`
 function*.
-
-
 
 
 ## Task 3:
