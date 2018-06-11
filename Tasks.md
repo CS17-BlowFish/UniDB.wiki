@@ -23,7 +23,7 @@ so that I and other members can review your code.
 If you need further explanation for your task, please ask me ASAP through Facebook.
 
 
-## Task 1:
+## Task 1: (assigned to Tien)
 * AdminSession::ChangePassword()
 * FacultySession::ChangePassword()
 * StudentSession::ChangePassword()
