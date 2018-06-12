@@ -84,8 +84,28 @@ IN <table name> SELECT <field1>, <field2>, ...
 ```
 IN <table name> INSERT (<field1> = value1) AND (<field2> = value2) AND ... 
 ``` 
+To query in the code:
+```cpp
+std::string query = "IN <table name> INSERT (<field1> = value1) AND (<field2> = value2) AND ... ";
+InsertQuery(query);
+```
 
 ### 3.3. Delete Data
 ```
 IN <table name> REMOVE WHERE (<conditions1>) AND (<condition2>) AND ...
+```
+To query in the code:
+```cpp
+std::string query = "IN <table name> REMOVE WHERE (<conditions1>) AND (<condition2>) AND ... ";
+DeleteQuery(query);
+```
+
+### 3.4. Set (Change) the value of a field in a row
+```
+IN <table name> SET (<field> = <value>) WHERE (<conditions1>) AND (<condition2>) AND ... 
+```
+To query in the code:
+```cpp
+std::string query = "IN <table name> SET (<field> = <value>) WHERE (<conditions1>) AND (<condition2>) AND ... ";
+SetQuery(query);
 ```
