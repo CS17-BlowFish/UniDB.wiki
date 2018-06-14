@@ -103,8 +103,8 @@ IN user SET (password = <password>) WHERE (user_id == <user id>)
 ### Faculty Home Screen
 The Faculty Home Screen provides 4 options:
 1. Open new course
-2. Summarize scores of a courses
-3. Modify scores of a courses
+2. Summarize scores of a course
+3. Modify scores of a course
 4. Change Password
 
 ### Activity 1: Open new course
@@ -120,7 +120,7 @@ IN course SELECT course_id WHERE (semester_id == <semester id>)
 IN course INSERT (... = ...) AND (... = ...) AND (... = ...)
 ```
  
-### Activity 2: Summarize scores of a courses
+### Activity 2: Summarize scores of a course
 Steps:
 * Search all courses of the faculty.
 ```
@@ -131,7 +131,7 @@ IN course SELECT * WHERE (faculty_id == <faculty id>)
 IN score SELECT * WHERE (course_id == <course id>)
 ```
 
-### Activity 3: Modify scores of a courses
+### Activity 3: Modify scores of a course
 * Search all courses of the faculty.
 ```
 IN course SELECT * WHERE (faculty_id == <faculty id>)
